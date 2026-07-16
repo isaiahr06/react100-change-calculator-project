@@ -1,22 +1,26 @@
 body {
-  background-color: #f4f7fb;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  min-height: 100vh;
   font-family: Arial, sans-serif;
 }
 
 .container {
-  margin-top: 50px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
 }
 
 .input-panel {
-  background-color: white;
+  background-color: rgba(255,255,255,0.95);
   padding: 30px;
   border-radius: 15px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
 }
 
 h1 {
   margin-bottom: 30px;
   font-weight: bold;
+  color: #0d6efd;
 }
 
 label {
@@ -37,14 +41,21 @@ button {
   width: 100%;
   padding: 12px;
   font-size: 18px;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.02);
 }
 
 .result {
-  background-color: white;
+  background-color: #198754;
+  color: white;
   padding: 20px;
   border-radius: 15px;
   text-align: center;
   margin-bottom: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
 .denominations {
@@ -52,6 +63,7 @@ button {
   flex-wrap: wrap;
   gap: 20px;
   justify-content: center;
+  margin-bottom: 20px;
 }
 
 .card {
@@ -59,11 +71,25 @@ button {
   padding: 20px;
   border-radius: 15px;
   text-align: center;
-  background: white;
+  background: #ffffff;
+  border-top: 6px solid #0d6efd;
   box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   transition: transform 0.2s;
 }
 
 .card:hover {
   transform: translateY(-5px);
+}
+
+.card h2 {
+  color: #0d6efd;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #084298;
 }
