@@ -5,9 +5,10 @@ function Denomination({name, amount}){
     return (
       <div className="card">
         <h2>{name}</h2>
-        <p>{amount}</p>
+        <p data-testid={name.toLowerCase()}>{amount}</p>
       </div>
     )
+}
 
 function App() {
   const [amountDue, setAmountDue] = useState("");
@@ -51,43 +52,61 @@ function App() {
     setNickels(calculatedNickels);
     setPennies(calculatedPennies);
 
-    setResult(`Total change due is $${(received - due).toFixed(2)}`);
+    const difference = received - due;
+
+    if (difference >= 0) {
+      setResult(`The total change due is $${difference.toFixed(2)}`);
+    } else {
+      setResult(`Additional money owed is $${Math.abs(difference).toFixed(2)}`);
+    }
   }
 
-  }
+  
  
   return (
-    <>
-      <h1>Change Calculator</h1>
+    
+    <div className="container">
+      <div className="row">
+        <div className="col-4 input-panel">
 
-      <label>How much is due?</label>
-      <input 
-        data-testid="amountDue"
-        value={amountDue}
-        onChange={(e) => setAmountDue(e.target.value)}
-      />
+          <h1>Change Calculator</h1>
 
-      <label>How much is received?</label>
-      <input 
-        data-testid="amountReceived"
-        value={amountReceived}
-        onChange={(e) => setAmountReceived(e.target.value)}
-      />
+          <label htmlFor="amountDue">How much is due?</label>
+          <input 
+            id="amountDue"
+            data-testid="amountDue"
+            value={amountDue}
+            onChange={(e) => setAmountDue(e.target.value)}
+          />
 
-      <button data-testid="calculate" onClick={calculate}>Calculate</button>
+          <label htmlFor="amountReceived">How much is received?</label>
+          <input 
+            id="amountReceived"
+            data-testid="amountReceived"
+            value={amountReceived}
+            onChange={(e) => setAmountReceived(e.target.value)}
+          />
 
-      <h2>{result}</h2>
+          <button className="btn btn-primary" data-testid="calculate" onClick={calculate}>Calculate</button>
 
-      <Denomination name="Twenties" amount={twenties} />
-      <Denomination name="Tens" amount={tens} />
-      <Denomination name="Fives" amount={fives} />
-      <Denomination name="Ones" amount={ones} />
-      <Denomination name="Quarters" amount={quarters} />
-      <Denomination name="Dimes" amount={dimes} />
-      <Denomination name="Nickels" amount={nickels} />
-      <Denomination name="Pennies" amount={pennies} />
-      
-    </>
+        </div>
+        <div className="col-8">
+          <h2 className="result">{result}</h2>
+
+          <div className="denominations">
+            <Denomination name="Twenties" amount={twenties} />
+            <Denomination name="Tens" amount={tens} />
+            <Denomination name="Fives" amount={fives} />
+            <Denomination name="Ones" amount={ones} />
+            <Denomination name="Quarters" amount={quarters} />
+            <Denomination name="Dimes" amount={dimes} />
+            <Denomination name="Nickels" amount={nickels} />
+            <Denomination name="Pennies" amount={pennies} />
+          </div>
+
+        </div>
+      </div>
+    </div>
   )
 }
 
